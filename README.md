@@ -22,7 +22,7 @@ Sin `BLOB_READ_WRITE_TOKEN`, las imágenes que subas en local se guardan en `pub
 1. Importa el repositorio en Vercel.
 2. En **Storage**, conecta una base **Neon (Postgres)** y un **Blob store** al proyecto. Vercel agrega solo `DATABASE_URL`, `DATABASE_URL_UNPOOLED` y `BLOB_READ_WRITE_TOKEN`.
 3. Agrega `ADMIN_PASSWORD`, `AUTH_SECRET` (`openssl rand -base64 32`) y `SITE_URL` (tu dominio).
-4. Despliega. El build (`pnpm build`) aplica las migraciones y, si la base está vacía, carga los datos iniciales. Si la base ya tiene datos, no los toca.
+4. Despliega. El build (`pnpm build`) aplica las migraciones y, si la base está vacía, carga los datos iniciales. Si la base ya tiene datos, la carga inicial no los toca. Las previews no migran ni cargan nada, porque comparten la base con producción.
 
 Si usas el dominio `*.vercel.app` como sitio público, desactiva **Settings → Deployment Protection → Vercel Authentication** para producción, o los visitantes verán un inicio de sesión de Vercel.
 

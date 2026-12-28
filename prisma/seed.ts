@@ -105,6 +105,34 @@ async function main() {
     },
   });
 
+  await prisma.project.upsert({
+    where: { slug: "buenprofe" },
+    update: {},
+    create: {
+      slug: "buenprofe",
+      title: "Buenprofe",
+      role: "Desarrollo full-stack · individual",
+      period: "2026",
+      status: "LIVE",
+      statusLabel: "En producción",
+      summary:
+        "Plataforma de reseñas de profesores para estudiantes de la Universidad Diego Portales. Responde una pregunta concreta: ¿con quién tomo este ramo? Es la nueva versión de RankingFIC, rehecha desde cero.",
+      highlights: [
+        "Ranking por ramo y facultad, ordenable por nota, claridad, dificultad y cuántos volverían a tomar el ramo con ese profe.",
+        "Acceso solo con correo UDP y reseñas anónimas: el nombre de quien escribe nunca aparece.",
+      ],
+      tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Better Auth", "Tailwind", "Vitest"],
+      metrics: [],
+      url: "https://buenprofe.vercel.app",
+      linkLabel: "buenprofe.vercel.app",
+      imageUrl: "/seed/buenprofe.jpg",
+      imageAlt: "Ranking de profesores de Ingeniería en Buenprofe",
+      featured: false,
+      visible: true,
+      order: 2,
+    },
+  });
+
   if ((await prisma.experience.count()) === 0) {
     await prisma.experience.createMany({
       data: [
